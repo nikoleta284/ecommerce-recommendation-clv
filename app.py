@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import joblib
 import pandas as pd
 import streamlit as st
 
@@ -162,8 +163,6 @@ def render_metrics(items: list[tuple[str, str, str | None]]) -> None:
     for column, (label, value, delta) in zip(columns, items):
         with column:
             st.metric(label, value, delta)
-
-import joblib
 
 st.set_page_config(page_title="Аналитика интернет-магазина", page_icon="🛍️", layout="wide")
 apply_dashboard_style("Commerce Intelligence", "🛍️")
