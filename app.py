@@ -173,6 +173,18 @@ render_hero(
     "🛍️",
 )
 
+# Автоматическая подготовка демонстрационных артефактов при первом запуске в облаке.
+_required_artifacts = ["models/ecommerce_models.joblib","models/customer_profiles.csv","models/metadata.json","data/orders.csv","data/products.csv"]
+if not all(Path(path).exists() for path in _required_artifacts):
+    try:
+        with st.spinner("Создаём историю покупок, сегменты и рекомендательную модель…"):
+            from ecommerce_intelligence.train import run_training
+            run_training(n_users=300, n_items=100, days=365, seed=42)
+    except Exception as error:
+        st.error("Не удалось автоматически подготовить демонстрационную модель.")
+        st.exception(error)
+        st.stop()
+
 model_path = Path("models/ecommerce_models.joblib")
 profile_path = Path("models/customer_profiles.csv")
 metadata_path = Path("models/metadata.json")
