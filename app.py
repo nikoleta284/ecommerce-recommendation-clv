@@ -8,7 +8,7 @@ import joblib
 import pandas as pd
 import streamlit as st
 
-st.set_page_config(page_title="E-Commerce Intelligence", page_icon="🛍️", layout="wide")
+st.set_page_config(page_title="Аналитика интернет-магазина", page_icon="🛍️", layout="wide")
 
 st.sidebar.title("Настройки интерфейса")
 theme = st.sidebar.radio("Цветовая тема", ["Светлая", "Тёмная"], horizontal=True)
@@ -79,6 +79,17 @@ p3.metric("Покупок в истории", f'{int(profile["orders_count"]):,}
 
 st.subheader("Персональные рекомендации")
 recommendations = bundle["recommender"].recommend(selected_user, top_n=10)
+category_translation = {
+    "electronics": "Электроника",
+    "home": "Товары для дома",
+    "books": "Книги",
+    "sports": "Спорт",
+    "beauty": "Красота",
+    "fashion": "Одежда и аксессуары",
+}
+recommendations["category"] = recommendations["category"].map(category_translation).fillna(
+    recommendations["category"]
+)
 recommendations = recommendations.rename(columns={
     "product_id": "Код товара",
     "product_name": "Название",
@@ -91,7 +102,7 @@ st.dataframe(recommendations, use_container_width=True)
 st.download_button(
     "Скачать рекомендации клиента",
     recommendations.to_csv(index=False).encode("utf-8"),
-    file_name=f"recommendations_{selected_user}.csv",
+    file_name=f"Рекомендации_{selected_user}.csv",
     mime="text/csv",
 )
 
@@ -112,6 +123,9 @@ st.subheader("Популярные категории")
 category_sales = orders.groupby("product_id")["quantity"].sum().rename("покупки")
 products = pd.read_csv("data/products.csv")
 category_sales = category_sales.reset_index().merge(products, on="product_id")
+category_sales["category"] = category_sales["category"].map(category_translation).fillna(
+    category_sales["category"]
+)
 st.bar_chart(category_sales.groupby("category")["покупки"].sum().sort_values(ascending=False))
 
 st.info(
