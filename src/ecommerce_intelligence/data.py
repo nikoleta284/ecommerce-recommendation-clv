@@ -35,7 +35,6 @@ def generate_ecommerce_data(
                                        p=[0.66, 0.29, 0.05]),
     })
 
-    category_index = {category: idx for idx, category in enumerate(CATEGORIES)}
     item_indices_by_category = {
         category: np.flatnonzero(products["category"].to_numpy() == category)
         for category in CATEGORIES

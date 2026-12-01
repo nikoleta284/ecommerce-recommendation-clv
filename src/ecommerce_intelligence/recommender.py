@@ -30,7 +30,7 @@ class HybridRecommender:
         self.user_category_preferences: dict[str, np.ndarray] = {}
         self.item_positions: dict[str, int] = {}
 
-    def fit(self, interactions: pd.DataFrame, items: pd.DataFrame) -> "HybridRecommender":
+    def fit(self, interactions: pd.DataFrame, items: pd.DataFrame) -> HybridRecommender:
         """Обучить матрицу сходства только на переданной исторической части."""
         self.items = items.drop_duplicates("product_id").reset_index(drop=True).copy()
         item_ids = self.items["product_id"].tolist()

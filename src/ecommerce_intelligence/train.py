@@ -54,7 +54,7 @@ def run_training(
     clv_model, clv_metrics = fit_clv_model(customer_features, target, seed)
     segments = segment_customers(customer_features, seed)
     profiles = customer_features.merge(segments[["user_id", "segment"]], on="user_id")
-    profiles["predicted_clv_90d"] = clv_model.predict(profiles[CLV_FEATURES]).clip(min=0)
+    profiles["predicted_clv_90d"] = clv_model.predict(profiles[CLV_FEATURES]).clip(0)
     profiles["actual_future_spend_90d"] = future_spend
 
     metadata = {
